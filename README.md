@@ -1,75 +1,113 @@
-# React + TypeScript + Vite
+# Peptide Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+The Peptide Calculator is a web-based educational application developed for CIS 375 – Software Engineering I at the University of Michigan-Dearborn.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The application simplifies concentration and mathematical unit conversions through a responsive and user-friendly interface.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Concentration calculations
+- Forward and reverse unit conversions
+- Milligram and microgram switching
+- U-100 syringe capacity selection
+- Input and capacity validation
+- Error handling
+- Reset functionality
+- Dark-themed user interface
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- Vite
+- CSS
+- Vitest
+- ESLint
+- Git and GitHub
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Project Architecture
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The application follows modular software design and separation of concerns.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `App.tsx` — User interface and state management
+- `App.css` — Application styling
+- `calculator.ts` — Calculation and conversion logic
+- `validation.ts` — Reusable input validation functions
+- `calculator.test.ts` — Calculation unit tests
+- `validation.test.ts` — Input validation unit tests
 
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mhamida2/peptide-calculator.git
+cd peptide-calculator
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Open `http://localhost:5173/` in a web browser.
+
+## Testing
+
+Run the automated unit tests:
+
+```bash
+npm test
+```
+
+Check code quality:
+
+```bash
+npm run lint
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The initial test suite contains 17 passing unit tests covering calculations, conversions, input validation and capacity boundaries.
+
+## Software Engineering Practices
+
+- Git feature branches
+- Pull requests and merging
+- Modular programming
+- Separation of concerns
+- Code refactoring
+- Automated unit testing
+- Static code analysis
+- Production build verification
+
+## Future Improvements
+
+The following features from the original proposal were deferred to a future release:
+
+- Peptide blend calculations
+- Visual syringe guide
+- Saved calculator presets
+- Quick selection buttons
+
+## Disclaimer
+
+This application is an educational software prototype for mathematical conversions. It is not intended to provide medical advice, dosage recommendations or injection instructions.
+
+## Author
+
+Mohamad Hamida
+
+University of Michigan-Dearborn
+
+CIS 375 – Software Engineering I
+
+Fall 2026

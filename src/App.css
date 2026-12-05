@@ -70,3 +70,29 @@ button:hover {
 .results p {
   color: #a1a1aa;
 }
+
+
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  background-color: #292930;
+  border: 1px solid #41414b;
+  border-radius: 8px;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: 2px solid #a78bfa;
+}
+
+.reset-button {
+  margin-top: 12px;
+  background-color: #33333d;
+}
+
+.reset-button:hover {
+  background-color: #41414b;
+}

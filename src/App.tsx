@@ -1,21 +1,20 @@
 
 import { useState } from 'react'
+import { calculateConversion } from './utils/calculator'
+import type {
+  Result,
+  MassUnit,
+  ConversionMode
+} from './utils/calculator'
 import './App.css'
-
-type Result = {
-  concentration: number
-  liquidVolume: number
-  units: number
-  amountMg: number
-}
 
 function App() {
   const [mass, setMass] = useState('')
   const [volume, setVolume] = useState('')
   const [dose, setDose] = useState('')
   const [capacity, setCapacity] = useState(1)
-  const [unit, setUnit] = useState<'mg' | 'mcg'>('mcg')
-  const [mode, setMode] = useState<'forward' | 'reverse'>('forward')
+  const [unit, setUnit] = useState<MassUnit>('mcg')
+  const [mode, setMode] = useState<ConversionMode>('forward')
   const [result, setResult] = useState<Result | null>(null)
   const [error, setError] = useState('')
 
@@ -27,71 +26,32 @@ function App() {
   function calculate() {
     clearResults()
 
-    const massValue = Number(mass)
-    const volumeValue = Number(volume)
-    const doseValue = Number(dose)
-
-    if (
-      !Number.isFinite(massValue) ||
-      !Number.isFinite(volumeValue) ||
-      !Number.isFinite(doseValue) ||
-      massValue <= 0 ||
-      volumeValue <= 0 ||
-      doseValue <= 0
-    ) {
-      setError('Please enter valid positive values.')
-      return
-    }
-
-    const concentration = massValue / volumeValue
-
-    let amountMg: number
-    let liquidVolume: number
-    let units: number
-
-    if (mode === 'forward') {
-      amountMg = unit === 'mcg' ? doseValue / 1000 : doseValue
-      liquidVolume = amountMg / concentration
-      units = liquidVolume * 100
-    } else {
-      units = doseValue
-      liquidVolume = units / 100
-      amountMg = liquidVolume * concentration
-    }
-
-    if (
-      [concentration, amountMg, liquidVolume, units].some(
-        (value) => !Number.isFinite(value) || value <= 0
-      )
-    ) {
-      setError('Calculation is out of range.')
-      return
-    }
-
-    if (liquidVolume > volumeValue) {
-      setError('Requested volume exceeds available solution.')
-      return
-    }
-
-    if (liquidVolume > capacity) {
-      setError('Calculated volume exceeds selected syringe capacity.')
-      return
-    }
-
-    setResult({
-      concentration,
-      liquidVolume,
-      units,
-      amountMg
+    const outcome = calculateConversion({
+      mass,
+      volume,
+      dose,
+      capacity,
+      unit,
+      mode
     })
+
+    if (outcome.ok === true) {
+  setResult(outcome.result)
+} else {
+  setError(outcome.error)
+}
   }
 
-  function changeUnit(newUnit: 'mg' | 'mcg') {
+  function changeUnit(newUnit: MassUnit) {
     if (newUnit === unit) return
 
     const value = Number(dose)
 
-    if (mode === 'forward' && dose !== '' && Number.isFinite(value)) {
+    if (
+      mode === 'forward' &&
+      dose !== '' &&
+      Number.isFinite(value)
+    ) {
       setDose(
         String(newUnit === 'mg' ? value / 1000 : value * 1000)
       )
@@ -140,7 +100,7 @@ function App() {
           id="mode"
           value={mode}
           onChange={(e) => {
-            setMode(e.target.value as 'forward' | 'reverse')
+            setMode(e.target.value as ConversionMode)
             setDose('')
             clearResults()
           }}
@@ -180,7 +140,9 @@ function App() {
         <select
           id="unit"
           value={unit}
-          onChange={(e) => changeUnit(e.target.value as 'mg' | 'mcg')}
+          onChange={(e) => {
+            changeUnit(e.target.value as MassUnit)
+          }}
         >
           <option value="mcg">Micrograms (mcg)</option>
           <option value="mg">Milligrams (mg)</option>
